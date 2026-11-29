@@ -9,6 +9,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class CustomerTest {
@@ -29,6 +30,17 @@ class CustomerTest {
     @Test
     void identityIsCaseInsensitive() {
         assertEquals(new Customer("Alice"), new Customer("ALICE"));
+    }
+
+    @Test
+    void isNeverEqualToObjectsOfOtherTypes() {
+        assertNotEquals(new Customer("Alice"), "Alice");
+        assertNotEquals(new Customer("Alice"), null);
+    }
+
+    @Test
+    void toStringIsTheOriginalName() {
+        assertEquals("Mary-Jane", new Customer("Mary-Jane").toString());
     }
 
     @Test

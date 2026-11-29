@@ -221,6 +221,21 @@ class BankTest {
         }
 
         @Test
+        void depositSmallerThanOldestDebtLeavesLaterCreditorsUnpaid() {
+            Customer carol = bank.findOrRegister("Carol");
+            bank.transfer(bob, "Carol", usd(20));
+            bank.transfer(bob, "Alice", usd(30));
+
+            DepositResult result = bank.deposit(bob, usd(10));
+
+            assertEquals(List.of(new Debt(bob, carol, usd(10))), result.repayments());
+            assertEquals(Money.ZERO, bob.balance());
+            assertEquals(usd(10), owed(bob, carol));
+            assertEquals(usd(30), owed(bob, alice));
+            assertEquals(Money.ZERO, alice.balance());
+        }
+
+        @Test
         void incomingTransferAlsoRepaysRecipientsDebts() {
             Customer carol = bank.findOrRegister("Carol");
             bank.transfer(alice, "Carol", usd(25));        // Alice owes Carol 25

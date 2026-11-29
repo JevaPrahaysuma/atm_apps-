@@ -9,6 +9,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -66,5 +67,11 @@ class MoneyTest {
     void equalityIgnoresScale() {
         assertEquals(Money.of("10"), Money.of("10.00"));
         assertEquals(Money.of("10").hashCode(), Money.of("10.00").hashCode());
+    }
+
+    @Test
+    void isNeverEqualToObjectsOfOtherTypes() {
+        assertNotEquals(Money.of(10), "$10");
+        assertNotEquals(Money.of(10), null);
     }
 }
